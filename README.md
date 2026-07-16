@@ -34,7 +34,7 @@ there at Gladiator for sharing their active user list.
 How to obtain a copy of the database:
 
 ```SH
-curl https://store.pricedb.io/inventories-2026-04-17.sqlite3.db.br -o inv.db.br
+curl -L https://crit.tf/inventories-2026-04-17.sqlite3.db.br -o inv.db.br
 brotli -d --rm inv.db.br
 sqlite3 inv.db
 
