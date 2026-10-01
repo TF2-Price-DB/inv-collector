@@ -23,7 +23,7 @@ inventory response.
 
 I cannot check in the 49,365,327,872 bytes (50GB) of inventory data I have
 collected. Github does not let me. I have compiled a SQLite database and
-uploaded a compressed version of this file to store.pricedb.io. You can download
+uploaded a compressed version of this file to crit.tf. You can download
 this, free of charge. You can decompress it with `brotli`, the command line
 tool. At the time of writing, the uncompressed database contains 39,410
 inventories. Some are of the rich and famous, as per the
@@ -34,7 +34,7 @@ there at Gladiator for sharing their active user list.
 How to obtain a copy of the database:
 
 ```SH
-curl -L https://crit.tf/inventories-2026-04-17.sqlite3.db.br -o inv.db.br
+curl -L https://crit.tf/inventories-2026-10-01.sqlite3.db.br -o inv.db.br
 brotli -d --rm inv.db.br
 sqlite3 inv.db
 
@@ -50,7 +50,7 @@ CREATE INDEX idx_inventory_load_failures_steam64
        ON inventory_load_failures(steam64);
 ```
 
-If you want to download new data, instead of using data from April 2026. You
+If you want to download new data, instead of using data from this snapshot. You
 can run `deno task download-inventories`. You will have to supply your own
 EXPRESS_LOAD_API_KEY in .env. You can change the concurrency of the downloader
 at your option. The current value did not result in rate limits.
