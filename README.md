@@ -21,24 +21,19 @@ inventory response.
 
 ## Getting the data
 
-I cannot check in the 49,365,327,872 bytes (50GB) of inventory data I have
-collected. Github does not let me. I have compiled a SQLite database and
-uploaded a compressed version of this file to crit.tf. You can download
-this, free of charge. You can decompress it with `brotli`, the command line
-tool. At the time of writing, the uncompressed database contains 39,410
-inventories. Some are of the rich and famous, as per the
+You can download the [October 1, 2026 SQLite snapshot](https://pricedb.io/inventories-2026-10-01.sqlite3.db.br)
+for free. The Brotli archive is about 2 GB and expands to about 49 GB.
+The database contains 39,410 inventories. Some are of the rich and famous, as per the
 [Top Backpacks on BPTF](https://backpack.tf/top/backpacks). Others are bots and
 users of [Gladiator.TF](https://gladiator.tf). Thanks to the top folks over
 there at Gladiator for sharing their active user list.
 
-How to obtain a copy of the database:
+Use `curl`, `brotli`, and `sqlite3` to download the snapshot and inspect its schema.
 
 ```SH
-curl -L https://crit.tf/inventories-2026-10-01.sqlite3.db.br -o inv.db.br
+curl -fL https://pricedb.io/inventories-2026-10-01.sqlite3.db.br -o inv.db.br
 brotli -d --rm inv.db.br
-sqlite3 inv.db
-
-.schema
+sqlite3 inv.db ".schema"
 ```
 
 ```SQL
